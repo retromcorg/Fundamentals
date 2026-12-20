@@ -6,10 +6,8 @@ import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 import org.json.simple.JSONObject;
 
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.UUID;
 import java.util.logging.Level;
@@ -28,8 +26,7 @@ public class PlayerCache {
         boolean isNew = false;
         if (!cacheFile.exists()) {
             cacheFile.getParentFile().mkdirs();
-            try {
-                FileWriter file = new FileWriter(cacheFile);
+            try (FileWriter file = new FileWriter(cacheFile)) {
                 plugin.debugLogger(Level.INFO, "Generating playerCache.json file", 1);
                 playerCacheJSON = new JSONObject();
                 file.write(playerCacheJSON.toJSONString());
@@ -40,10 +37,10 @@ public class PlayerCache {
             isNew = true;
         }
 
-        try {
+        try (Reader reader = new BufferedReader(new InputStreamReader(new FileInputStream(cacheFile), StandardCharsets.UTF_8), 1 << 16)) {
             plugin.debugLogger(Level.INFO, "Reading playerCache.json file", 1);
             JSONParser parser = new JSONParser();
-            playerCacheJSON = (JSONObject) parser.parse(new FileReader(cacheFile));
+            playerCacheJSON = (JSONObject) parser.parse(reader);
         } catch (ParseException e) {
             plugin.logger(Level.WARNING, "playerCache.json file is corrupt, resetting file: " + e + " : " + e.getMessage());
             playerCacheJSON = new JSONObject();
@@ -143,9 +140,10 @@ public class PlayerCache {
         if (memoryOnly) {
             return;
         }
-        try (FileWriter file = new FileWriter(cacheFile)) {
+        //Stream straight to a buffered writer instead of building one giant String
+        try (Writer file = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(cacheFile), StandardCharsets.UTF_8), 1 << 16)) {
             plugin.debugLogger(Level.INFO, "Saving PlayerCache.json", 1);
-            file.write(playerCacheJSON.toJSONString());
+            playerCacheJSON.writeJSONString(file);
             file.flush();
         } catch (IOException e) {
             plugin.logger(Level.WARNING, "Error saving PlayerCache.json: " + e + " : " + e.getMessage());
