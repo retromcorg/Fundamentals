@@ -1,0 +1,91 @@
+<project>
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.johnymuffin.beta.fundamentals</groupId>
+    <artifactId>fundamentals-web</artifactId>
+    <version>1.1.1</version>
+
+    <parent>
+        <groupId>com.johnymuffin.beta.fundamentals</groupId>
+        <artifactId>fundamentals-parent</artifactId>
+        <version>1.1.1</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+
+        <dependency>
+            <groupId>com.legacyminecraft</groupId>
+            <artifactId>poseidon-api</artifactId>
+            <version>2.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.johnymuffin.beta.fundamentals</groupId>
+            <artifactId>fundamentals-core</artifactId>
+            <version>1.1.1</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Provides the web server, the servlet API and the signed-in player session -->
+        <dependency>
+            <groupId>com.johnymuffin.beta.webapi</groupId>
+            <artifactId>JWebAPI</artifactId>
+            <version>1.2.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Optional at runtime: its routes are only registered when Essentials is installed -->
+        <dependency>
+            <groupId>com.earth2me</groupId>
+            <artifactId>essentials</artifactId>
+            <version>2.6.8</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Bundled with the Poseidon server -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.14.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.14.2</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <release>25</release>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.5</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>

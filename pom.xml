@@ -9,6 +9,7 @@
     <modules>
         <module>./FundamentalsCore</module>
         <module>./FundamentalsImport</module>
+        <module>./FundamentalsWeb</module>
     </modules>
 
     <repositories>

@@ -3,6 +3,11 @@ Fundamentals is a group of plugins developed for Beta 1.7.3 aiming to provide es
 
 Please note, these plugins are primarily designed for RetroMC and may not work on other servers.
 
+# Plugins
+- **FundamentalsCore:** the main plugin.
+- **FundamentalsImport:** imports Essentials data.
+- **FundamentalsWeb:** optional web API for homes, account, banks and balance top, served through JWebAPI. See [FundamentalsWeb/README.md](FundamentalsWeb/README.md).
+
 # How To Build
 1. Clone this repository
 2. Open the project in your IDE of choice

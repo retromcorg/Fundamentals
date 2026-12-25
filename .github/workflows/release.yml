@@ -64,3 +64,4 @@ jobs:
           files: |
             FundamentalsCore/target/*.jar
             FundamentalsImport/target/*.jar
+            FundamentalsWeb/target/*.jar

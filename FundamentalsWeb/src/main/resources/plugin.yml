@@ -1,0 +1,8 @@
+name: FundamentalsWeb
+description: Web API endpoints for Fundamentals, served through JWebAPI
+main: com.johnymuffin.fundamentals.web.FundamentalsWeb
+version: ${project.version}
+authors:
+  - JohnyMuffin
+depend: [Fundamentals, JWebAPI]
+softdepend: [Essentials]

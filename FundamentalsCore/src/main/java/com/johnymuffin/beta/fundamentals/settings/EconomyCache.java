@@ -115,6 +115,21 @@ public class EconomyCache {
         return map;
     }
 
+    /**
+     * Every cached balance, richest first. Unlike {@link #getEconomyCache()}, players with the same balance are all
+     * included (ordered by UUID so the order is stable).
+     */
+    public List<Map.Entry<UUID, Integer>> getSortedBalances() {
+        List<Map.Entry<UUID, Integer>> balances = new ArrayList<>();
+        for (Object rawEntry : economyCache.entrySet()) {
+            Map.Entry<?, ?> entry = (Map.Entry<?, ?>) rawEntry;
+            int balance = (int) Math.round(Double.parseDouble(String.valueOf(entry.getValue())));
+            balances.add(new AbstractMap.SimpleImmutableEntry<>(UUID.fromString(String.valueOf(entry.getKey())), balance));
+        }
+        balances.sort(Map.Entry.<UUID, Integer>comparingByValue().reversed().thenComparing(Map.Entry.comparingByKey()));
+        return balances;
+    }
+
     public int getPlayerBalance(UUID uuid) {
         return Integer.valueOf(String.valueOf( economyCache.getOrDefault(uuid.toString(), 0)));
     }
