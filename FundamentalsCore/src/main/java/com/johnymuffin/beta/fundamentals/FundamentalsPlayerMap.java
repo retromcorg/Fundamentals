@@ -8,6 +8,7 @@ import org.bukkit.event.player.PlayerEvent;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.UUID;
 import java.util.logging.Level;
 import java.util.regex.Pattern;
@@ -17,6 +18,7 @@ public class FundamentalsPlayerMap {
     private Fundamentals plugin;
     private HashMap<UUID, FundamentalsPlayer> playerMap = new HashMap<UUID, FundamentalsPlayer>();
     private ArrayList<UUID> knownPlayers = new ArrayList<UUID>();
+    private HashSet<UUID> knownPlayerSet = new HashSet<UUID>();
     private boolean cacheAllPlayers = false;
     private int playersLoaded = 0;
 
@@ -43,13 +45,16 @@ public class FundamentalsPlayerMap {
                 continue;
             }
             UUID playerUUID = UUID.fromString(sanitizedUUID);
-            knownPlayers.add(playerUUID);
+            if (knownPlayerSet.add(playerUUID)) {
+                knownPlayers.add(playerUUID);
+            }
             if (cacheAllPlayers) {
                 try {
                     //Add player data to cache if option is enabled
                     getPlayer(playerUUID);
                     playersLoaded = playersLoaded + 1;
                 } catch (Exception exception) {
+                    knownPlayerSet.remove(playerUUID);
                     knownPlayers.remove(playerUUID);
                     plugin.logger(Level.WARNING, "Error loading player data for " + playerUUID + "into cache.");
                     removePlayerFromMap(playerUUID);
@@ -65,12 +70,12 @@ public class FundamentalsPlayerMap {
             return false;
         }
 
-        return knownPlayers.contains(uuid);
+        return knownPlayerSet.contains(uuid);
     }
 
     public FundamentalsPlayer getPlayer(UUID uuid) {
         //Save to isPlayerKnown
-        if (!isPlayerKnown(uuid)) {
+        if (knownPlayerSet.add(uuid)) {
             knownPlayers.add(uuid);
         }
         //Generate Player Object
